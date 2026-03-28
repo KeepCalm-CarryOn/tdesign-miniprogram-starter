@@ -19,16 +19,18 @@ Page({
   },
   // 生命周期
   async onReady() {
-    const [cardRes, swiperRes] = await Promise.all([
-      request('/home/cards').then((res) => res.data),
-      request('/home/swipers').then((res) => res.data),
-    ]);
-
-    this.setData({
-      cardInfo: cardRes.data,
-      focusCardInfo: cardRes.data.slice(0, 3),
-      swiperList: swiperRes.data,
-    });
+    try {
+      const res = await request('getHomeData');
+      console.log('数据：', res);
+      this.setData({
+        cardInfo: res.data.cardList || [],
+        focusCardInfo: (res.data.cardList || []).slice(0, 3),
+        swiperList: res.data.swiperList || []
+      });
+  
+    } catch (err) {
+      console.error('错误：', err);
+    }
   },
   onLoad(option) {
     if (wx.getUserProfile) {
