@@ -9,12 +9,21 @@
           loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
         >
           <view class="home-card-list">
-            <t-swiper
-              list="{{swiperList}}"
-              navigation="{{ { type: 'dots-bar' } }}"
-              height="488rpx"
-              style="width: 340rpx"
-            />
+<!-- ✅ 原生轮播，100% 显示，不受组件坑 -->
+<swiper 
+  indicator-dots 
+  circular 
+  autoplay 
+  style="width: 100%; height: 488rpx;"
+>
+  <swiper-item wx:for="{{swiperList}}" wx:key="index">
+    <image 
+      src="{{item.img}}" 
+      mode="aspectFill" 
+      style="width:100%;height:100%;display:block" 
+    />
+  </swiper-item>
+</swiper>
             <card
               wx:for="{{cardInfo}}"
               wx:key="index"

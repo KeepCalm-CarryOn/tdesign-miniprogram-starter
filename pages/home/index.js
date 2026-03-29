@@ -27,7 +27,10 @@ Page({
         focusCardInfo: (res.data.cardList || []).slice(0, 3),
         swiperList: res.data.swiperList || []
       });
-  
+      console.log("✅ 最终传给轮播的数据：", this.data.swiperList)
+this.data.swiperList.forEach((item, index) => {
+  console.log(`轮播${index} 的 img =`, item.img)
+})
     } catch (err) {
       console.error('错误：', err);
     }
