@@ -42,12 +42,12 @@ Page({
   },
 
   onLoad() {
-    this.getServiceList();
+    // this.getServiceList();
   },
 
   async onShow() {
     const Token = wx.getStorageSync('access_token');
-    const personalInfo = await this.getPersonalInfo();
+    // const personalInfo = await this.getPersonalInfo();
 
     if (Token) {
       this.setData({
