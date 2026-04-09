@@ -36,7 +36,7 @@ Page({
     ],
 
     settingList: [
-      { name: '联系客服', icon: 'service', type: 'service' },
+      { name: '联系客服', icon: 'service', type: 'service', url: '/pages/message/index' },
       { name: '设置', icon: 'setting', type: 'setting', url: '/pages/setting/index' },
     ],
   },
@@ -80,7 +80,13 @@ Page({
   },
 
   onEleClick(e) {
-    const { name, url } = e.currentTarget.dataset.data;
+    const { name, type,url } = e.currentTarget.dataset.data;
+    if (type === 'service') {                 
+      wx.switchTab({
+        url: '/pages/message/index'
+      });
+      return;
+    }
     if (url) return;
     this.onShowToast('#t-toast', name);
   },

@@ -14,6 +14,7 @@ Component({
         icon: 'chat',
         value: 'notice',
         label: '消息',
+        hidden: true 
       },
       {
         icon: 'user',

@@ -58,9 +58,9 @@
         "pagePath": "pages/home/index",
         "text": "首页"
       },
-      {
-        "pagePath": "pages/message/index",
-        "text": "消息"
+      { 
+        "pagePath": "pages/message/index", 
+        "text": "消息" 
       },
       {
         "pagePath": "pages/my/index",
