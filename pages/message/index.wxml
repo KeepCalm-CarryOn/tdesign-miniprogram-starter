@@ -1,25 +1,18 @@
-<wxs src="./index.wxs" module="utils" />
-
-<nav nav-type="title" title-text="全部消息"></nav>
-<scroll-view
-  class="message-list"
-  scroll-y
-  refresher-enabled
-  refresher-triggered="{{ loading }}"
-  bindrefresherrefresh="getMessageList"
->
-  <t-cell
-    wx:for="{{ messageList }}"
-    wx:key="index"
-    t-class-image="avatar"
-    t-class-description="content {{ utils.isRead(item.messages) ? '' : 'unread' }}"
-    image="{{ item.avatar }}"
-    title="{{ item.name }}"
-    description="{{ item.messages[item.messages.length - 1].content }}"
-    hover
-    bind:tap="toChat"
-    data-user-id="{{ item.userId }}"
-  >
-    <t-badge slot="right-icon" count="{{ utils.computeUnreadNum(item.messages) }}" class="wrapper" />
-  </t-cell>
-</scroll-view>
+<!-- 页面根容器：给导航栏/状态栏留安全高度 -->
+<view class="page-container"  style="padding-top: {{topPadding}}px">  
+  <!-- 原来的客服列表代码 -->
+  <view class="contact-list">
+    <view class="contact-item">
+      <button open-type="contact" class="contact-btn">
+        <image class="avatar" src="/static/chat/avatar-Mollymolly.png" mode="aspectFill"></image>
+        <text class="name">客服小美</text>
+      </button>
+    </view>
+    <view class="contact-item">
+      <button open-type="contact" class="contact-btn">
+        <image class="avatar" src="/static/chat/avatar-Kingdom.png" mode="aspectFill"></image>
+        <text class="name">客服小帅</text>
+      </button>
+    </view>
+  </view>
+</view>

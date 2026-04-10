@@ -70,6 +70,7 @@
       arrow
       data-data="{{item}}"
       bindclick="onEleClick"
+      open-type="{{item.type === 'service' ? 'contact' : ''}}"
     />
   </t-cell-group>
 </view>

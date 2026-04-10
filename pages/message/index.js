@@ -14,6 +14,16 @@ Page({
 
   /** 生命周期函数--监听页面加载 */
   onLoad(options) {
+    const windowInfo = wx.getWindowInfo();
+
+    // 状态栏高度
+    const statusBarHeight = windowInfo.statusBarHeight || 44;
+
+    // 最终顶部内边距 = 状态栏 + 导航栏高度
+    this.setData({
+      topPadding: statusBarHeight + 44
+    });
+
     this.getMessageList();
     // 处理接收到的数据
     socket.onMessage((data) => {
@@ -60,7 +70,11 @@ Page({
   /** 获取完整消息列表 */
   getMessageList() {
     fetchMessageList().then(({ data }) => {
-      this.setData({ messageList: data, loading: false });
+      // this.setData({ messageList: data, loading: false });
+      this.setData({
+        messageList: [data[0]],
+        loading: false
+    });
     });
   },
 
@@ -86,13 +100,24 @@ Page({
 
   /** 打开对话页 */
   toChat(event) {
-    const { userId } = event.currentTarget.dataset;
-    wx.navigateTo({ url: `/pages/chat/index?userId${userId}` }).then(({ eventChannel }) => {
-      currentUser = { userId, eventChannel };
-      const { user } = this.getUserById(userId);
-      eventChannel.emit('update', user);
-    });
-    this.setMessagesRead(userId);
+    // const { userId } = event.currentTarget.dataset;
+    // wx.navigateTo({ url: `/pages/chat/index?userId${userId}` }).then(({ eventChannel }) => {
+    //   currentUser = { userId, eventChannel };
+    //   const { user } = this.getUserById(userId);
+    //   eventChannel.emit('update', user);
+    // });
+    // this.setMessagesRead(userId);
+      // 直接打开微信官方客服窗口（你绑定的个人微信能收到消息）
+      // wx.openCustomerServiceChat({
+      //     extInfo: {
+      //       url: "https://work.weixin.qq.com/kfid/kfc132f7562a94bd41f"
+      //     },
+      //     corpId: "ww5d3d55f7438d6605",  // 必须传！          
+      //     showMessageCard: true,
+      //     complete: (res) => {
+      //       console.log("最终调用结果：", res);
+      //     }
+      //   });
   },
 
   /** 将用户的所有消息标记为已读 */
