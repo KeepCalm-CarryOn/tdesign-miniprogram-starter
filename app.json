@@ -30,11 +30,6 @@
       "pages": ["loginCode"]
     },
     {
-      "root": "pages/dataCenter",
-      "name": "dataCenter",
-      "pages": ["index"]
-    },
-    {
       "root": "pages/setting",
       "name": "setting",
       "pages": ["index"]
