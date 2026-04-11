@@ -42,13 +42,17 @@ this.data.swiperList.forEach((item, index) => {
       });
     }
     if (option.oper) {
-      let content = '';
-      if (option.oper === 'release') {
-        content = '发布成功';
-      } else if (option.oper === 'save') {
-        content = '保存成功';
-      }
-      this.showOperMsg(content);
+      // ====================================================
+      // TODO: 发布/保存成功提示 - 配合发布功能使用，暂时隐藏
+      // 启用方法：取消下方注释，删除此注释块
+      // ====================================================
+      // let content = '';
+      // if (option.oper === 'release') {
+      //   content = '发布成功';
+      // } else if (option.oper === 'save') {
+      //   content = '保存成功';
+      // }
+      // this.showOperMsg(content);
     }
   },
   onRefresh() {
@@ -79,9 +83,14 @@ this.data.swiperList.forEach((item, index) => {
       content,
     });
   },
-  goRelease() {
-    wx.navigateTo({
-      url: '/pages/release/index',
-    });
-  },
+  // ====================================================
+  // TODO: 发布页跳转方法 - 暂时隐藏
+  // 启用方法：取消下方注释，删除此注释块；
+  //           同时恢复 index.wxml 中的发布按钮注释
+  // ====================================================
+  // goRelease() {
+  //   wx.navigateTo({
+  //     url: '/pages/release/index',
+  //   });
+  // },
 });

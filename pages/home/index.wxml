@@ -1,4 +1,4 @@
-<nav nav-type="search" />
+<nav />
 <view class="home-container">
   <view class="home-content">
     <t-tabs defaultValue="recommend">
@@ -49,9 +49,13 @@
   </view>
 </view>
 
-<view class="home-release">
+<!-- ====================================================== -->
+<!-- TODO: 发布功能入口 - 暂时隐藏                            -->
+<!-- 启用方法：取消下方注释，删除此注释块                       -->
+<!-- ====================================================== -->
+<!-- <view class="home-release">
   <t-button theme="primary" size="large" icon="add" shape="round" bindtap="goRelease">
     发布
   </t-button>
-</view>
+</view> -->
 <t-message id="t-message" />

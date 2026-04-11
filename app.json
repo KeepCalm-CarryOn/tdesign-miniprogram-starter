@@ -5,11 +5,6 @@
   },
   "subpackages": [
     {
-      "root": "pages/search",
-      "name": "search",
-      "pages": ["index"]
-    },
-    {
       "root": "pages/my/info-edit",
       "name": "edit",
       "pages": ["index"]

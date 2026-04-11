@@ -3,10 +3,6 @@ Component({
     styleIsolation: 'shared',
   },
   properties: {
-    navType: {
-      type: String,
-      value: 'title',
-    },
     titleText: String,
   },
   data: {
@@ -17,16 +13,15 @@ Component({
         url: 'pages/home/index',
         isSidebar: true,
       },
-      {
-        title: '搜索页',
-        url: 'pages/search/index',
-        isSidebar: false,
-      },
-      {
-        title: '发布页',
-        url: 'pages/release/index',
-        isSidebar: false,
-      },
+      // ====================================================
+      // TODO: 发布页侧边栏入口 - 暂时隐藏
+      // 启用方法：取消下方注释，删除此注释块
+      // ====================================================
+      // {
+      //   title: '发布页',
+      //   url: 'pages/release/index',
+      //   isSidebar: false,
+      // },
       {
         title: '消息列表页',
         url: 'pages/message/index',
@@ -93,12 +88,6 @@ Component({
           });
         });
       }
-    },
-
-    searchTurn() {
-      wx.navigateTo({
-        url: `/pages/search/index`,
-      });
     },
   },
 });
