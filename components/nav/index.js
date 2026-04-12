@@ -27,12 +27,7 @@ Component({
         url: 'pages/message/index',
         isSidebar: true,
       },
-      {
-        title: '对话页',
-        url: 'pages/chat/index',
-        isSidebar: false,
-      },
-      {
+{
         title: '个人中心页',
         url: 'pages/my/index',
         isSidebar: true,
