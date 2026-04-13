@@ -1,4 +1,4 @@
-<t-navbar left-arrow />
+<t-navbar left-arrow title="乡遇" />
 <view class="page login">
   <view class="login__title"> 欢迎登录 小乡遇 </view>
   <view class="login__content">

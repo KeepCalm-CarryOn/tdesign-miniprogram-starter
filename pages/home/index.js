@@ -1,46 +1,36 @@
 import Message from 'tdesign-miniprogram/message/index';
 import request from '~/api/request';
 
-// 获取应用实例
-// const app = getApp()
-
 Page({
   data: {
-    enable: false,
-    swiperList: [],
-    cardInfo: [],
-    // 发布
-    motto: 'Hello World',
-    userInfo: {},
-    hasUserInfo: false,
-    canIUse: wx.canIUse('button.open-type.getUserInfo'),
-    canIUseGetUserProfile: false,
-    canIUseOpenData: wx.canIUse('open-data.type.userAvatarUrl') && wx.canIUse('open-data.type.userNickName'), // 如需尝试获取用户信息可改为false
+    enableBoy: false,
+    enableGirl: false,
+    boySwiperList: [],
+    boyCardInfo: [],
+    girlSwiperList: [],
+    girlCardInfo: [],
   },
-  // 生命周期
-  async onReady() {
+
+  async onReady() {},
+
+  async loadHomeData() {
     try {
       const res = await request('getHomeData');
       console.log('数据：', res);
       this.setData({
-        cardInfo: res.data.cardList || [],
-        focusCardInfo: (res.data.cardList || []).slice(0, 3),
-        swiperList: res.data.swiperList || []
+        boyCardInfo: res.data.cardList || [],
+        boySwiperList: res.data.swiperList || [],
+        girlCardInfo: res.data.cardList || [],
+        girlSwiperList: res.data.swiperList || [],
       });
-      console.log("✅ 最终传给轮播的数据：", this.data.swiperList)
-this.data.swiperList.forEach((item, index) => {
-  console.log(`轮播${index} 的 img =`, item.img)
-})
     } catch (err) {
       console.error('错误：', err);
     }
   },
+
   onLoad(option) {
-    if (wx.getUserProfile) {
-      this.setData({
-        canIUseGetUserProfile: true,
-      });
-    }
+    this.loadHomeData();
+
     if (option.oper) {
       // ====================================================
       // TODO: 发布/保存成功提示 - 配合发布功能使用，暂时隐藏
@@ -55,26 +45,43 @@ this.data.swiperList.forEach((item, index) => {
       // this.showOperMsg(content);
     }
   },
-  onRefresh() {
-    this.refresh();
-  },
-  async refresh() {
-    this.setData({
-      enable: true,
-    });
-    const [cardRes, swiperRes] = await Promise.all([
-      request('/home/cards').then((res) => res.data),
-      request('/home/swipers').then((res) => res.data),
-    ]);
 
-    setTimeout(() => {
-      this.setData({
-        enable: false,
-        cardInfo: cardRes.data,
-        swiperList: swiperRes.data,
-      });
-    }, 1500);
+  onRefreshBoy() {
+    this.refreshBoy();
   },
+
+  onRefreshGirl() {
+    this.refreshGirl();
+  },
+
+  async refreshBoy() {
+    this.setData({ enableBoy: true });
+    try {
+      const res = await request('getHomeData');
+      this.setData({
+        boyCardInfo: res.data.cardList || [],
+        boySwiperList: res.data.swiperList || [],
+      });
+    } catch (err) {
+      console.error('男生数据刷新失败：', err);
+    }
+    setTimeout(() => this.setData({ enableBoy: false }), 1500);
+  },
+
+  async refreshGirl() {
+    this.setData({ enableGirl: true });
+    try {
+      const res = await request('getHomeData');
+      this.setData({
+        girlCardInfo: res.data.cardList || [],
+        girlSwiperList: res.data.swiperList || [],
+      });
+    } catch (err) {
+      console.error('女生数据刷新失败：', err);
+    }
+    setTimeout(() => this.setData({ enableGirl: false }), 1500);
+  },
+
   showOperMsg(content) {
     Message.success({
       context: this,
@@ -83,6 +90,7 @@ this.data.swiperList.forEach((item, index) => {
       content,
     });
   },
+
   // ====================================================
   // TODO: 发布页跳转方法 - 暂时隐藏
   // 启用方法：取消下方注释，删除此注释块；
@@ -94,3 +102,4 @@ this.data.swiperList.forEach((item, index) => {
   //   });
   // },
 });
+

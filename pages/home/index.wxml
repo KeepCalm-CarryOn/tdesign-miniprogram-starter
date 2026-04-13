@@ -1,31 +1,30 @@
-<nav />
+<nav title-text="乡遇" />
 <view class="home-container">
   <view class="home-content">
-    <t-tabs defaultValue="recommend">
-      <t-tab-panel label="推荐" value="recommend">
+    <t-tabs defaultValue="male">
+      <t-tab-panel label="男生" value="male">
         <t-pull-down-refresh
-          value="{{enable}}"
-          bind:refresh="onRefresh"
+          value="{{enableBoy}}"
+          bind:refresh="onRefreshBoy"
           loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
         >
           <view class="home-card-list">
-<!-- ✅ 原生轮播，100% 显示，不受组件坑 -->
-<swiper 
-  indicator-dots 
-  circular 
-  autoplay 
-  style="width: 100%; height: 488rpx;"
->
-  <swiper-item wx:for="{{swiperList}}" wx:key="index">
-    <image 
-      src="{{item.img}}" 
-      mode="aspectFill" 
-      style="width:100%;height:100%;display:block" 
-    />
-  </swiper-item>
-</swiper>
+            <swiper
+              indicator-dots
+              circular
+              autoplay
+              style="width: 100%; height: 488rpx;"
+            >
+              <swiper-item wx:for="{{boySwiperList}}" wx:key="index">
+                <image
+                  src="{{item.img}}"
+                  mode="aspectFill"
+                  style="width:100%;height:100%;display:block"
+                />
+              </swiper-item>
+            </swiper>
             <card
-              wx:for="{{cardInfo}}"
+              wx:for="{{boyCardInfo}}"
               wx:key="index"
               desc="{{item.desc}}"
               url="{{item.url}}"
@@ -34,16 +33,36 @@
           </view>
         </t-pull-down-refresh>
       </t-tab-panel>
-      <t-tab-panel label="我的关注" value="follow">
-        <view class="home-card-list">
-          <card
-            wx:for="{{focusCardInfo}}"
-            wx:key="index"
-            desc="{{item.desc}}"
-            url="{{item.url}}"
-            tags="{{item.tags}}"
-          />
-        </view>
+      <t-tab-panel label="女生" value="female">
+        <t-pull-down-refresh
+          value="{{enableGirl}}"
+          bind:refresh="onRefreshGirl"
+          loadingTexts="{{['下拉刷新', '松手刷新', '正在刷新', '刷新完成']}}"
+        >
+          <view class="home-card-list">
+            <swiper
+              indicator-dots
+              circular
+              autoplay
+              style="width: 100%; height: 488rpx;"
+            >
+              <swiper-item wx:for="{{girlSwiperList}}" wx:key="index">
+                <image
+                  src="{{item.img}}"
+                  mode="aspectFill"
+                  style="width:100%;height:100%;display:block"
+                />
+              </swiper-item>
+            </swiper>
+            <card
+              wx:for="{{girlCardInfo}}"
+              wx:key="index"
+              desc="{{item.desc}}"
+              url="{{item.url}}"
+              tags="{{item.tags}}"
+            />
+          </view>
+        </t-pull-down-refresh>
       </t-tab-panel>
     </t-tabs>
   </view>
